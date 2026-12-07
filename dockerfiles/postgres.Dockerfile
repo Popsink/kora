@@ -29,7 +29,9 @@ FROM alpine:3.23
 LABEL org.opencontainers.image.source="https://github.com/Popsink/Kora" \
       org.opencontainers.image.description="Kora — Confluent-compatible Schema Registry" \
       org.opencontainers.image.licenses="MIT"
-RUN apk add --no-cache tini
+# Upgrade the base packages first: the alpine:3.23 tag lags behind the
+# security fixes published in the 3.23 repository (openssl, zlib, ...).
+RUN apk upgrade --no-cache && apk add --no-cache tini
 COPY --from=builder /image/kora /usr/local/bin/kora
 COPY migrations/ /app/migrations/
 WORKDIR /app
