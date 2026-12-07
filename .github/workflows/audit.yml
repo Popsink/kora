@@ -1,0 +1,77 @@
+# Audit — known vulnerabilities (OSV database) in the Rust crates and in the
+# runtime image.
+#
+# Dependabot security alerts are off for this repository, and the registry
+# scan only sees the image's OS packages, so this is the only check on the
+# crates. Both jobs fail on any finding. The weekly run catches advisories
+# published against a lockfile or a base image that has not changed.
+
+name: Audit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  crates:
+    name: OSV — Cargo.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Scan Cargo.lock
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        with:
+          scan-args: |-
+            scan
+            source
+            --lockfile=Cargo.lock
+
+  image:
+    name: OSV — runtime image
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      # Built for the scan only: nothing is pushed.
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: dockerfiles/postgres.Dockerfile
+          platforms: linux/amd64
+          push: false
+          outputs: type=docker,dest=kora-image.tar
+          tags: kora:audit
+          provenance: false
+          # Fresh base image and `apk upgrade` on every run; only the Rust
+          # builder stage comes from the cache.
+          pull: true
+          no-cache-filters: runtime
+          cache-from: type=gha,scope=audit-image
+          cache-to: type=gha,mode=max,scope=audit-image
+
+      - name: Scan image
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        with:
+          scan-args: |-
+            scan
+            image
+            --archive
+            kora-image.tar
