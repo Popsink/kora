@@ -132,6 +132,10 @@ jobs:
           push: true
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           provenance: false
+          # Fresh base image and `apk upgrade` on every release; only the
+          # Rust builder stage comes from the cache.
+          pull: true
+          no-cache-filters: runtime
           cache-from: type=gha,scope=${{ matrix.platform_pair }}
           cache-to: type=gha,mode=max,scope=${{ matrix.platform_pair }}
 
