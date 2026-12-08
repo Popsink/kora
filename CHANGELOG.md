@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0](https://github.com/Popsink/kora/compare/v0.5.1...v0.6.0) - 2026-12-08
+
+### Added
+
+- *(auth)* per-principal authentication and subject-scoped ACL (multi-tenant) ([#92](https://github.com/Popsink/kora/pull/92))
+
+### Fixed
+
+- *(security)* clear known CVEs in the kora image and Rust crates, add OSV audit ([#101](https://github.com/Popsink/kora/pull/101))
+
+### Other
+
+- *(deps)* bump jsonschema from 0.50.0 to 0.52.0 ([#94](https://github.com/Popsink/kora/pull/94))
+- *(deps)* bump protox-parse from 0.9.0 to 0.10.0 ([#95](https://github.com/Popsink/kora/pull/95))
+- *(deps)* bump the rust-minor-patch group across 1 directory with 5 updates ([#102](https://github.com/Popsink/kora/pull/102))
+- *(deps)* bump jetify-com/devbox-install-action ([#96](https://github.com/Popsink/kora/pull/96))
+- point the Popsink team to Linear in the issue chooser ([#98](https://github.com/Popsink/kora/pull/98))
+- *(deps)* bump jsonschema from 0.49.9 to 0.50.0 ([#81](https://github.com/Popsink/kora/pull/81))
+
 ## [0.5.1](https://github.com/Popsink/kora/compare/v0.5.0...v0.5.1) - 2026-09-29
 
 ### Fixed
