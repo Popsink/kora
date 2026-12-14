@@ -4,7 +4,7 @@ version = "0.6.0"
 edition = "2024"
 
 [dependencies]
-apache-avro = "0.22.0"
+apache-avro = "0.23.0"
 argon2 = { version = "0.5.3", features = ["std"] }
 async-trait = "0.1.83"
 axum = { version = "0.8.9", features = ["macros"] }
