@@ -13,7 +13,7 @@ figment = { version = "0.10.19", features = ["env"] }
 hex = "0.4"
 jsonschema = { version = "0.52.0", default-features = false }
 metrics = "0.24"
-metrics-exporter-prometheus = "0.18"
+metrics-exporter-prometheus = "0.19"
 prost-types = "0.14.3"
 protox-parse = "0.10"
 regex = "1.12.3"
