@@ -30,9 +30,11 @@ LABEL org.opencontainers.image.source="https://github.com/Popsink/Kora" \
       org.opencontainers.image.description="Kora — Confluent-compatible Schema Registry" \
       org.opencontainers.image.licenses="MIT"
 # Upgrade the base packages first: the alpine:3.23 tag lags behind the
-# security fixes published in the 3.23 repository (openssl, zlib, ...).
-# CI builds pass `no-cache-filters: runtime`, so a cached layer never
-# hides newer fixes.
+# security fixes published in the 3.23 repository (openssl, zlib,
+# busybox, ...). CI builds pass `no-cache-filters: runtime`, so a cached
+# layer never hides newer fixes, but a fix Alpine publishes after a release
+# only reaches the image with the next release: cut a patch release for it
+# (e.g. v0.6.1 for busybox CVE-2026-38753 / CVE-2026-38754, DEV-1035).
 RUN apk upgrade --no-cache && apk add --no-cache tini
 COPY --from=builder /image/kora /usr/local/bin/kora
 COPY migrations/ /app/migrations/
