@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1](https://github.com/Popsink/kora/compare/v0.6.0...v0.6.1) - 2026-12-21
+
+### Fixed
+
+- *(security)* rebuild the kora image for busybox CVE-2026-38753/38754 ([#110](https://github.com/Popsink/kora/pull/110))
+
 ## [0.6.0](https://github.com/Popsink/kora/compare/v0.5.1...v0.6.0) - 2026-12-08
 
 ### Added
